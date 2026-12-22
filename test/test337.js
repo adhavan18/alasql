@@ -167,7 +167,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('16. SEARCH REPEAT with index', function (done) {
+	it('16. SEARCH REPEAT with index', function (done) {
 		alasql.vars.b = [];
 		alasql.vars.a = [1, 2];
 		var res = alasql(`
