@@ -37,7 +37,7 @@ describe('Test 297 INSERT,DELETE,UDPATE with subqueries', function () {
 		done();
 	});
 
-	it.skip('4. INSERT', function (done) {
+	it('4. INSERT', function (done) {
 		var res = alasql('INSERT INTO one VALUES (5,(SELECT MAX(b) FROM one)+1)');
 		assert.deepStrictEqual(res, 1);
 		var res = alasql('SELECT * FROM one');
