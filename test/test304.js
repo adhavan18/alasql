@@ -102,7 +102,7 @@ describe('Test 304 SEARCH over JSON', function () {
 		done();
 	});
 
-	it.skip('6. STAR and QUESTION selectors in GRAPHS', function (done) {
+	it('6. STAR and QUESTION selectors in GRAPHS', function (done) {
 		var res = alasql('SEARCH / "Olga" (>>)+ name');
 		assert.deepStrictEqual(res, ['Pablo', 'Sofia']);
 		var res = alasql('SEARCH / "Olga" (>>)* name');
