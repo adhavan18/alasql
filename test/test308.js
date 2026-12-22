@@ -114,7 +114,7 @@ describe('Test 308 sub SEARCH', function () {
 		assert.deepStrictEqual(res, [2]);
 		done();
 	});
-	it.skip('10. SUM over graph', function (done) {
+	it('10. SUM over graph', function (done) {
 		var res = alasql(
 			'SEARCH / AS @person \
       SUM((>>)+ age) AS @age \
