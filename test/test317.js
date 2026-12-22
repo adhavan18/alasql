@@ -44,7 +44,7 @@ describe('Test 317 GRAPH', function () {
 		done();
 	});
 
-	it.skip('4. Simple graph', function (done) {
+	it('4. Simple graph', function (done) {
 		var res = alasql('SEARCH / VERTEX AS @p OR(<,>) @p name');
 		assert.deepStrictEqual(res, ['Pablo', 'Maxim', 'Alex', 'Kate', 'Julia', 'Paloma']);
 		done();
