@@ -55,7 +55,7 @@ describe('Test 611 - SQL added user defined aggregation', function () {
 	var sumMinusRows =
 		'function(a,b,c){if(1==c){var d=a-1;return d}return 2==c?b=b+a-1:3==c?b:void 0};';
 
-	it.skip('A) Sync AGGREGATOR', function () {
+	it('A) Sync AGGREGATOR', function () {
 		var res = alasql(
 			'CREATE AGGREGATOR abc_A AS ``' +
 				sumPlusRows +

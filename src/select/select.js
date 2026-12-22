@@ -252,6 +252,19 @@ export default function install(alasql, internal) {
 		}
 
 		compileInScope(databaseid, params, db) {
+			const resolved = this.rewrite(node => {
+				if (node instanceof yy.FuncValue && alasql.aggr[node.funcid]) {
+					return new yy.AggrValue({
+						aggregatorid: 'REDUCE',
+						funcid: node.funcid,
+						expression: node.args && node.args[0],
+						args: node.args,
+						over: node.over,
+					});
+				}
+			});
+			if (resolved !== this) return resolved.compileInScope(databaseid, params, db);
+
 			// Create variable for query
 			var query = new Query();
 
