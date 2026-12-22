@@ -6,6 +6,20 @@ if (typeof exports === 'object') {
 }
 
 describe('Test 317 GRAPH', function () {
+	before(function () {
+		alasql('CREATE DATABASE test317; USE test317');
+		alasql('CREATE CLASS loves; CREATE CLASS hates');
+		alasql(
+			'CREATE GRAPH Pablo, Maxim, Alex, Kate, Julia, Paloma, \
+      #Pablo > "loves" > #Julia, #Maxim > "loves" > #Julia, #Alex > "loves" > #Kate, \
+      #Kate > "hates" > #Julia, #Alex > "loves" > #Paloma'
+		);
+	});
+
+	after(function () {
+		alasql('DROP DATABASE test317');
+	});
+
 	it.skip('1. CREATE DATABASE', function (done) {
 		alasql('CREATE DATABASE test317; USE test317');
 		done();
@@ -24,7 +38,7 @@ describe('Test 317 GRAPH', function () {
 		done();
 	});
 
-	it.skip('3. Simple graph', function (done) {
+	it('3. Simple graph', function (done) {
 		var res = alasql('SEARCH > "loves" > name FROM #Alex');
 		assert.deepStrictEqual(res, ['Kate', 'Paloma']);
 		done();
