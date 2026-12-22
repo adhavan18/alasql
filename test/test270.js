@@ -128,7 +128,7 @@ describe('Test 270 RECORDSET tests', function () {
 		done();
 	});
 
-	it.skip('11. Array with column', function (done) {
+	it('11. Array with column', function (done) {
 		var res = alasql('SELECT a,b FROM ?', [data1]);
 		var colres = pluck(res.columns, 'columnid');
 		assert.deepStrictEqual(colres, ['a', 'b']);
