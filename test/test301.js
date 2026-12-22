@@ -40,7 +40,7 @@ describe('Test 301 Vertices and Edges', function () {
 		done();
 	});
 
-	it.skip('5. Create vertices', function (done) {
+	it('5. Create vertices', function (done) {
 		var res = alasql('SEARCH / AS @p > "loves" > "Peter" @p->name');
 		assert.deepStrictEqual(res, ['Olga']);
 		done();
