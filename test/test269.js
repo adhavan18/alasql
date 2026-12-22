@@ -30,7 +30,7 @@ describe('Test 269 options', function () {
 		done();
 	});
 
-	it.skip('2. by default', function (done) {
+	it('2. by default', function (done) {
 		alasql.options.modifier = undefined;
 		var res = alasql('SELECT t1.*,t2.* FROM ? t1 OUTER JOIN ? t2 USING b', [data1, data2]);
 		assert.deepStrictEqual(res, [
