@@ -78,7 +78,7 @@ describe('Test 304 SEARCH over JSON', function () {
 		done();
 	});
 
-	it.skip('5. STAR and QUESTION selectors in GRAPHS', function (done) {
+	it('5. STAR and QUESTION selectors in GRAPHS', function (done) {
 		alasql('SET @olga = (CREATE VERTEX "Olga")');
 		alasql('SET @helen = (CREATE VERTEX "Helen")');
 		alasql('SET @pablo = (CREATE VERTEX "Pablo")');
