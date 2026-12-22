@@ -41,7 +41,7 @@ describe('Test 304 SEARCH over JSON', function () {
 		done();
 	});
 
-	it.skip('3. PLUS selector', function (done) {
+	it('3. PLUS selector', function (done) {
 		var data = {a: {a: {a: {a: {b: 10}}}}};
 		var res = alasql('SEARCH a b FROM ?', [data]);
 		assert.deepStrictEqual(res, []);
