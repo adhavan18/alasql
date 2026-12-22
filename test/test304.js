@@ -31,7 +31,7 @@ describe('Test 304 SEARCH over JSON', function () {
 		done();
 	});
 
-	it.skip('2. CLASS() selector', function (done) {
+	it('2. CLASS() selector', function (done) {
 		alasql('CREATE CLASS Person');
 		alasql('CREATE CLASS City');
 		alasql('INSERT INTO Person VALUES {name:"John"},{name:"Mary"}');
