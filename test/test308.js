@@ -48,7 +48,7 @@ describe('Test 308 sub SEARCH', function () {
 		done();
 	});
 
-	it.skip('4. SUM with nested selector', function (done) {
+	it('4. SUM with nested selector', function (done) {
 		var data = [{a: 1, b: {c: 100}}, {a: 2}, {a: 2, b: {c: 300}}];
 		var res = alasql('SEARCH SUM(/b c) FROM ?', [data]);
 		assert.deepStrictEqual(res, [400]);
