@@ -4,6 +4,8 @@ import {re_invalidFnNameChars} from '../functions/functions.js';
 
 export default function install(alasql, internal) {
 	var yy = alasql.yy;
+	// A right operand that is a subquery: (SELECT ...) or (SEARCH ...)
+	const isQuery = node => node instanceof yy.Select || node instanceof yy.Search;
 	{
 		const assign = Object.assign;
 
@@ -333,7 +335,7 @@ export default function install(alasql, internal) {
 					const left = leftJS();
 					s = `(${this.op === 'NOT BETWEEN' ? '!' : ''}((${ref(this.right1)} <= ${left}) && (${left} <= ${ref(this.right2)})))`;
 				} else if (this.op === 'IN') {
-					if (this.right instanceof yy.Select) {
+					if (isQuery(this.right)) {
 						s = `this.queriesfn[${this.right.queriesidx}].get(this.ctx, ${subContext}).has(alasql.utils.getValueOf(${leftJS()}))`;
 					} else if (Array.isArray(this.right)) {
 						// Empty array: nothing is IN an empty set, always false
@@ -362,7 +364,7 @@ export default function install(alasql, internal) {
 						s = `(${rightJS()}.indexOf(${leftJS()}) > -1)`;
 					}
 				} else if (this.op === 'NOT IN') {
-					if (this.right instanceof yy.Select) {
+					if (isQuery(this.right)) {
 						s = `(!this.queriesfn[${this.right.queriesidx}].get(this.ctx, ${subContext}).has(alasql.utils.getValueOf(${leftJS()})))`;
 					} else if (Array.isArray(this.right)) {
 						// Empty array: everything is NOT IN an empty set, always true
@@ -393,7 +395,7 @@ export default function install(alasql, internal) {
 
 				if (this.allsome === 'ALL') {
 					var s;
-					if (this.right instanceof yy.Select) {
+					if (isQuery(this.right)) {
 						s = `this.queriesfn[${this.right.queriesidx}].get(this.ctx, ${subContext})`;
 
 						s += '.every(function(b){return (';
@@ -413,7 +415,7 @@ export default function install(alasql, internal) {
 
 				if (this.allsome === 'SOME' || this.allsome === 'ANY') {
 					var s;
-					if (this.right instanceof yy.Select) {
+					if (isQuery(this.right)) {
 						s = `this.queriesfn[${this.right.queriesidx}].get(this.ctx, ${subContext})`;
 						s += '.some(function(b){return (';
 						s += leftJS() + ')' + op + 'b})';

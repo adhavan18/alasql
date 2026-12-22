@@ -41,7 +41,16 @@ export default function install(alasql, internal) {
 		},
 		ALL: rs => alasql.utils.flatArray(rs),
 		EXISTS: rs => rs.data.length > 0,
+		// (SEARCH ...) as a value is the whole result of SEARCH
+		SEARCH: res => res,
 	};
+
+	// The result of SEARCH as the one-column rows that IN, ALL and EXISTS read
+	const searchRows = res =>
+		new alasql.Recordset({
+			columns: [{columnid: '_'}],
+			data: [].concat(res).map(v => ({_: Object(v) === v ? Object.values(v)[0] : v})),
+		});
 
 	class Subquery {
 		constructor(statement, kind, correlated, cache) {
@@ -54,11 +63,13 @@ export default function install(alasql, internal) {
 
 		// The rows of one run for the outer row
 		run(ctx, outer) {
-			return this.statement(ctx.params, undefined, outer, {
+			const res = this.statement(ctx.params, undefined, outer, {
 				modifier: 'RECORDSET',
 				ctx: ctx.child(outer),
 				firstRow: this.firstRow,
 			});
+			// SEARCH takes only the parameters and returns no recordset
+			return this.statement.query.columnScope || this.kind === 'SEARCH' ? res : searchRows(res);
 		}
 
 		// What the expression reads
@@ -115,11 +126,15 @@ export default function install(alasql, internal) {
 		return queries.map(q => {
 			const statement = q.compile(databaseid);
 			if (!q.kind) return statement;
-			const correlated = !!statement.query.columnScope.correlated;
-			const cache = inSelect
-				? !correlated && (q.kind === 'IN' || !callsVolatile(q))
-				: q.kind === 'IN';
-			return new Subquery(statement, q.kind, correlated, cache);
+			// SEARCH has no scope: it reads no outer row
+			const search = q instanceof alasql.yy.Search;
+			const correlated = !!statement.query.columnScope?.correlated;
+			const cache =
+				inSelect && !search
+					? !correlated && (q.kind === 'IN' || !callsVolatile(q))
+					: q.kind === 'IN';
+			const kind = search && q.kind === 'SCALAR' ? 'SEARCH' : q.kind;
+			return new Subquery(statement, kind, correlated, cache);
 		});
 	};
 }
