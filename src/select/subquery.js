@@ -104,6 +104,7 @@ export default function install(alasql, internal) {
 	}
 
 	function callsVolatile(select) {
+		if (select instanceof alasql.yy.Search) return true; // Reads data by its own selectors
 		let found = false;
 		select.walk(node => {
 			if (found) return false;
@@ -127,13 +128,11 @@ export default function install(alasql, internal) {
 			const statement = q.compile(databaseid);
 			if (!q.kind) return statement;
 			// SEARCH has no scope: it reads no outer row
-			const search = q instanceof alasql.yy.Search;
 			const correlated = !!statement.query.columnScope?.correlated;
-			const cache =
-				inSelect && !search
-					? !correlated && (q.kind === 'IN' || !callsVolatile(q))
-					: q.kind === 'IN';
-			const kind = search && q.kind === 'SCALAR' ? 'SEARCH' : q.kind;
+			const cache = inSelect
+				? !correlated && (q.kind === 'IN' || !callsVolatile(q))
+				: q.kind === 'IN';
+			const kind = q instanceof alasql.yy.Search && q.kind === 'SCALAR' ? 'SEARCH' : q.kind;
 			return new Subquery(statement, kind, correlated, cache);
 		});
 	};
