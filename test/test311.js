@@ -11,7 +11,7 @@ describe('Test 311 Special SEARCHors', function () {
 		done();
 	});
 
-	it.skip('1. SEARCH DISTINCT, UNION ALL, and other selectors', function (done) {
+	it('1. SEARCH DISTINCT, UNION ALL, and other selectors', function (done) {
 		//    var res = alasql.parse('CREATE GRAPH #Andrey');
 		var data = [
 			{a: 1, b: 10},
