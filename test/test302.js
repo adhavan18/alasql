@@ -81,7 +81,7 @@ describe('Test 302 CREATE CLASS ', function () {
 		done();
 	});
 
-	it.skip('7. SEARCH #', function (done) {
+	it('7. SEARCH #', function (done) {
 		var res = alasql('SEARCH DISTINCT(/ city!country!name) FROM Person');
 		assert.deepStrictEqual(res.sort(), ['Egypt', 'Germany', 'Italy']);
 		done();
