@@ -46,7 +46,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('5. SEARCH WHERE ', function (done) {
+	it('5. SEARCH WHERE ', function (done) {
 		var res = alasql(`
       SEARCH / WHERE(_ <= 2) ^ / WHERE(_ >= 7) FROM RANGE(1,8)
     `);
