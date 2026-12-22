@@ -6,6 +6,29 @@ if (typeof exports === 'object') {
 }
 
 describe('Test 302 CREATE CLASS ', function () {
+	before(function () {
+		alasql('CREATE DATABASE test302;USE test302');
+		alasql('CREATE CLASS Person; CREATE CLASS Country; CREATE CLASS City');
+
+		var italy = alasql('INSERT INTO Country VALUES {name:"Italy"}');
+		var germany = alasql('INSERT INTO Country VALUES {name:"Germany"}');
+		var rome = alasql('INSERT INTO City VALUES {name:"Rome",country:' + italy + '}');
+		var milano = alasql('INSERT INTO City VALUES {name:"Milano",country:' + italy + '}');
+		var berlin = alasql('INSERT INTO City VALUES {name:"Berlin",country:' + germany + '}');
+
+		alasql('INSERT INTO Person VALUES {name:"Romeo",age:32, city:' + rome + '}');
+		alasql('INSERT INTO Person VALUES {name:"Paola",age:25, city:' + milano + '}');
+		alasql('INSERT INTO Person VALUES {name:"Peter",age:18, city:' + berlin + '}');
+
+		alasql('SET @egypt = (INSERT INTO Country VALUES {name:"Egypt"})');
+		alasql('SET @cairo = (INSERT INTO City VALUES {name:"Cairo", country:(@egypt)})');
+		alasql('INSERT INTO Person VALUES {name:"Ali",city:(@cairo)}');
+	});
+
+	after(function () {
+		alasql('DROP DATABASE test302');
+	});
+
 	it.skip('1. CREATE CLASS', function (done) {
 		alasql('CREATE DATABASE test302;USE test302');
 		done();
@@ -49,7 +72,7 @@ describe('Test 302 CREATE CLASS ', function () {
 		done();
 	});
 
-	it.skip('6. SELECT !', function (done) {
+	it('6. SELECT !', function (done) {
 		var res = alasql(
 			'SELECT COLUMN DISTINCT city!country!name AS country\
            FROM Person ORDER BY country'
