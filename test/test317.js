@@ -62,7 +62,7 @@ describe('Test 317 GRAPH', function () {
 		done();
 	});
 
-	it.skip('7. Simple graph', function (done) {
+	it('7. Simple graph', function (done) {
 		var res = alasql('SEARCH DISTINCT(/ VERTEX AS @p < OR("loves","hates") @p name)');
 		assert.deepStrictEqual(res, ['Kate', 'Julia', 'Paloma']);
 
