@@ -57,7 +57,7 @@ describe('Test 270 RECORDSET tests', function () {
 		done();
 	});
 
-	it.skip('6. Test on empty table without column definitions', function (done) {
+	it('6. Test on empty table without column definitions', function (done) {
 		alasql('SELECT * INTO three FROM ?', [data1]);
 		var res = alasql('SELECT * FROM three');
 		var colres = pluck(res.columns, 'columnid');
