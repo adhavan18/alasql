@@ -79,7 +79,7 @@ describe('Test 270 RECORDSET tests', function () {
 		done();
 	});
 
-	it.skip('9. Test on empty table without column definitions', function (done) {
+	it('9. Test on empty table without column definitions', function (done) {
 		var res = alasql('SELECT a,b,a*a AS a2 FROM three');
 		var colres = pluck(res.columns, 'columnid');
 		assert.deepStrictEqual(colres, ['a', 'b', 'a2']);
