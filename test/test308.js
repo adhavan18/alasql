@@ -6,6 +6,28 @@ if (typeof exports === 'object') {
 }
 
 describe('Test 308 sub SEARCH', function () {
+	var previousDatabase;
+
+	// Graph queried by the SEARCH tests below, kept in its own database
+	before(function () {
+		previousDatabase = alasql.useid;
+		alasql('CREATE DATABASE test308graph;USE test308graph');
+		alasql('SET @olga = (CREATE VERTEX "Olga" SET age=19)');
+		alasql('SET @helen = (CREATE VERTEX "Helen" SET age=42)');
+		alasql('SET @pablo = (CREATE VERTEX "Pablo" SET age=35)');
+		alasql('SET @andrey = (CREATE VERTEX "Andrey" SET age=44)');
+		alasql('SET @sofia = (CREATE VERTEX "Sofia" SET age=23)');
+		alasql('CREATE EDGE FROM @olga TO @pablo');
+		alasql('CREATE EDGE FROM @helen TO @andrey');
+		alasql('CREATE EDGE FROM @pablo TO @sofia');
+		alasql('CREATE EDGE FROM @andrey TO @sofia');
+	});
+
+	after(function () {
+		alasql('DROP DATABASE test308graph');
+		alasql.use(previousDatabase);
+	});
+
 	it.skip('1. Create database ', function (done) {
 		alasql('CREATE DATABASE test308;USE test308');
 		done();
@@ -74,7 +96,7 @@ describe('Test 308 sub SEARCH', function () {
 		alasql('CREATE EDGE FROM @andrey TO @sofia');
 		done();
 	});
-	it.skip('7. SUM over graph', function (done) {
+	it('7. SUM over graph', function (done) {
 		var res = alasql('SEARCH SUM(/ "Olga" (>>)+ age)');
 		//    console.log(res);
 		assert.deepStrictEqual(res, [58]);
