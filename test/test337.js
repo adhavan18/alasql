@@ -129,7 +129,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('12. SEARCH REPEAT', function (done) {
+	it('12. SEARCH REPEAT', function (done) {
 		alasql.vars.b = [];
 		var res = alasql(`SEARCH repeat(/,2,2) FROM @[@[1,2],3]`);
 		//    console.log(res);
