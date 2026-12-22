@@ -79,7 +79,7 @@ describe('Test 611 - SQL added user defined aggregation', function () {
 		});
 	});
 
-	it.skip('C) Sync AGGREGATE', function () {
+	it('C) Sync AGGREGATE', function () {
 		var res = alasql(
 			'CREATE AGGREGATE abc_C AS ``' +
 				sumPlusRows +
