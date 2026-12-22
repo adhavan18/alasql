@@ -11,7 +11,7 @@ describe('Test 290 FROM Json', function () {
 		done();
 	});
 
-	it.skip('2. SELECT', function (done) {
+	it('2. SELECT', function (done) {
 		var res = alasql('SELECT VALUE @[1,2,3,(b+4)] FROM @[{b:100}]');
 		//    console.log(res);
 		assert.deepStrictEqual(res, [1, 2, 3, 104]);
