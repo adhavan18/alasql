@@ -33,7 +33,7 @@ describe('Test 308 sub SEARCH', function () {
 		done();
 	});
 
-	it.skip('2. SET selector', function (done) {
+	it('2. SET selector', function (done) {
 		var data = [
 			{a: 1, b: 10},
 			{a: 2, b: 20},
