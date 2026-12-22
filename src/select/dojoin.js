@@ -147,7 +147,10 @@ export default function install(alasql, internal) {
 						nextsource.joinmode == 'RIGHT' ||
 						nextsource.joinmode == 'ANTI'
 					) {
-						scope[source.alias] = {};
+						// The row has no match in any earlier source, so clear all of them
+						for (let k = 0; k < nh; k++) {
+							scope[query.sources[k].alias || query.sources[k].tableid] = {};
+						}
 
 						let j = 0;
 						let jlen = nextsource.data.length;
@@ -177,7 +180,6 @@ export default function install(alasql, internal) {
 					} else {
 						//console.log(180,scope);
 					}
-					source = query.sources[nh];
 					nextsource = query.sources[nh + 1];
 				}
 			}
