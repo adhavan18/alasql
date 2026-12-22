@@ -54,7 +54,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('6. SEARCH AS and RETURN ', function (done) {
+	it('6. SEARCH AS and RETURN ', function (done) {
 		var res = alasql(`
       SEARCH / WHERE(_ <= 2) AS @a ^ / WHERE(_ >= 7) AS @b RETURNS(@a AS a,@b AS b) FROM RANGE(1,8)
     `);
