@@ -99,7 +99,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('9. SEARCH SET variable', function (done) {
+	it('9. SEARCH SET variable', function (done) {
 		alasql.vars.b = [];
 		var res = alasql(`
       SEARCH / set(@a=9) @a FROM RANGE(1,8)
