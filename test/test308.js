@@ -127,7 +127,7 @@ describe('Test 308 sub SEARCH', function () {
 		]);
 		done();
 	});
-	it.skip('11. SUM over graph', function (done) {
+	it('11. SUM over graph', function (done) {
 		var res = alasql(
 			'SEARCH / AS @person \
       COUNT((>>)+ age) AS @n \
