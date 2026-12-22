@@ -16,7 +16,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('2. SEARCH RANGE', function (done) {
+	it('2. SEARCH RANGE', function (done) {
 		var res = alasql(`
       SEARCH FROM RANGE(1,8)
     `);
