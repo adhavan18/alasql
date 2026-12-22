@@ -21,7 +21,7 @@ describe('Test 308 sub SEARCH', function () {
 		done();
 	});
 
-	it.skip('3. SUM and other aggregators', function (done) {
+	it('3. SUM and other aggregators', function (done) {
 		var data = [
 			{a: 1, b: 10},
 			{a: 2, b: 20},
