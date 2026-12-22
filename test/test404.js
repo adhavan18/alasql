@@ -94,7 +94,7 @@ describe('Test 404 OUTER JOIN', function () {
 		done();
 	});
 
-	it.skip('5. Test FULL OUTER JOIN with 3 tables without workaround', function (done) {
+	it('5. Test FULL OUTER JOIN with 3 tables without workaround', function (done) {
 		var res = alasql(
 			'select t0.name t0n ,t1.name t1n, t2.name t2n from colors t0 full outer join fruits t1 on t1.name = t0.name full outer join mascots t2 on t2.name = t0.name or t2.name = t1.name'
 		);
