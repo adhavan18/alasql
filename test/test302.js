@@ -97,7 +97,7 @@ describe('Test 302 CREATE CLASS ', function () {
 		done();
 	});
 
-	it.skip('9. SEARCH AS', function (done) {
+	it('9. SEARCH AS', function (done) {
 		var res = alasql(
 			'search / city as @c ! where(name like "M%") ex({city:name,country:(@c!country!name)}) FROM Person'
 		);
