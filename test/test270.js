@@ -30,7 +30,7 @@ describe('Test 270 RECORDSET tests', function () {
 		done();
 	});
 
-	it.skip('2. Empty test on param throws error', function (done) {
+	it('2. Empty test on param throws error', function (done) {
 		assert.throws(function () {
 			var res = alasql('SELECT * FROM ?', []);
 		}, Error);
