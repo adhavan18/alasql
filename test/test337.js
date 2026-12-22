@@ -80,7 +80,7 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it.skip('8. SEARCH TO', function (done) {
+	it('8. SEARCH TO', function (done) {
 		alasql.vars.b = [];
 		var res = alasql(`
       SEARCH / ex(1) TO @b ex(2) TO @b @b FROM RANGE(1,8)
