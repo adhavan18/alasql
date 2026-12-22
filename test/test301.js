@@ -11,7 +11,7 @@ describe('Test 301 Vertices and Edges', function () {
 		done();
 	});
 
-	it.skip('2. Create vertices', function (done) {
+	it('2. Create vertices', function (done) {
 		//    var res = alasql('CREATE VERTEX');
 		alasql('SET @v1 = (CREATE VERTEX SET name="Olga",age=19,sef="F")');
 		alasql('SET @v2 = (CREATE VERTEX SET name="Peter",age=21,sef="M")');
