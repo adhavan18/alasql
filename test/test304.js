@@ -11,7 +11,7 @@ describe('Test 304 SEARCH over JSON', function () {
 		done();
 	});
 
-	it.skip('1. INSTANCEOF selector', function (done) {
+	it('1. INSTANCEOF selector', function (done) {
 		var People = (alasql.fn.People = function () {});
 		var City = (alasql.fn.City = function () {});
 
