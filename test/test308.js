@@ -55,7 +55,7 @@ describe('Test 308 sub SEARCH', function () {
 		done();
 	});
 
-	it.skip('5. Complex SUM with tree selector', function (done) {
+	it('5. Complex SUM with tree selector', function (done) {
 		var data = [{a: 1, b: {c: 100}}, {c: 200}, {a: 2, b: {d: [{c: 300}]}}];
 		var res = alasql('SEARCH SUM((/)*c) FROM ?', [data]);
 		assert.deepStrictEqual(res, [600]);
