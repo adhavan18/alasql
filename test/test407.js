@@ -219,7 +219,7 @@ describe('Test 407 - TWO JOINS', function () {
 		done();
 	});
 
-	it.skip('4.4. OUTER AND OUTER', function (done) {
+	it('4.4. OUTER AND OUTER', function (done) {
 		var res = alasql(
 			'SELECT one.id AS a, two.id AS b, three.id AS c FROM one OUTER JOIN two ON one.id = two.id OUTER JOIN three ON two.id = three.id'
 		);
