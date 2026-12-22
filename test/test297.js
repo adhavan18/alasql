@@ -7,6 +7,12 @@ if (typeof exports === 'object') {
 }
 
 describe('Test 297 INSERT,DELETE,UDPATE with subqueries', function () {
+	before(function () {
+		alasql('CREATE DATABASE test297;USE test297');
+		alasql('CREATE TABLE one(a INT, b INT)');
+		alasql('INSERT INTO one VALUES (1,10),(2,20),(3,30)');
+	});
+
 	it.skip('1. CREATE DATABASE', function (done) {
 		alasql('CREATE DATABASE test297;USE test297');
 		alasql('CREATE TABLE one(a INT, b INT)');
@@ -14,7 +20,7 @@ describe('Test 297 INSERT,DELETE,UDPATE with subqueries', function () {
 		done();
 	});
 
-	it.skip('2. DELETE', function (done) {
+	it('2. DELETE', function (done) {
 		var res = alasql('DELETE FROM one WHERE a = (SELECT MAX(a) FROM one)');
 		assert.deepStrictEqual(res, 1);
 		done();
