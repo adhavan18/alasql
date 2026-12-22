@@ -46,7 +46,7 @@ describe('Test 301 Vertices and Edges', function () {
 		done();
 	});
 
-	it.skip('6. Create vertices', function (done) {
+	it('6. Create vertices', function (done) {
 		alasql('SET @steven = (CREATE VERTEX "Steven")');
 		alasql('CREATE EDGE "loves" FROM @v1 TO @steven');
 		var res = alasql('SEARCH / VERTEX AS @p > "loves" > AS @s @[(@p->name),(@s->name)]');
