@@ -117,3 +117,5 @@ describe('Test 404 OUTER JOIN', function () {
 		done();
 	});
 });
+
+var probe = 1;
