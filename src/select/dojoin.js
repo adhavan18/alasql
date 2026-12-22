@@ -97,7 +97,7 @@ export default function install(alasql, internal) {
 			) {
 				if (!opt && source.getfn && !source.dontcache) data[i] = dataw;
 				scope[tableid] = dataw;
-				if (query.joinrows) query.joinat[h] = opt ? source.rowat.get(dataw) : i;
+				if (query.joinrows) query.joinat[h] = opt && source.rowat ? source.rowat.get(dataw) : i;
 
 				// Reduce with ON and USING clause. These run with the query as this, as WHERE does,
 				// so a subquery in ON finds this.queriesfn (#2795)
@@ -147,7 +147,9 @@ export default function install(alasql, internal) {
 						nextsource.joinmode == 'RIGHT' ||
 						nextsource.joinmode == 'ANTI'
 					) {
-						scope[source.alias] = {};
+						for (let prior = 0; prior < nh; prior++) {
+							scope[query.sources[prior].alias] = {};
+						}
 
 						let j = 0;
 						let jlen = nextsource.data.length;
@@ -169,6 +171,7 @@ export default function install(alasql, internal) {
 								//						delete dataw._rightjoin;
 								//						console.log(163,h,scope);
 								scope[nextsource.alias] = dataw;
+								if (query.joinrows) query.joinat[nh] = j;
 								doJoin(query, scope, nh + 1);
 							}
 							j++;

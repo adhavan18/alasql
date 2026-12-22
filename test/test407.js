@@ -96,7 +96,7 @@ describe('Test 407 - TWO JOINS', function () {
 		done();
 	});
 
-	it.skip('2.3. LEFT AND RIGHT', function (done) {
+	it('2.3. LEFT AND RIGHT', function (done) {
 		var res = alasql(
 			'SELECT one.id AS a, two.id AS b, three.id AS c FROM one LEFT JOIN two ON one.id = two.id RIGHT JOIN three ON two.id = three.id'
 		);

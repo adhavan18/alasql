@@ -134,6 +134,20 @@ export default function install(alasql, internal) {
 			});
 		}
 
+		// A RIGHT JOIN follows the right table's row order, including matches.
+		var rightJoin = -1;
+		query.sources.forEach(function (source, idx) {
+			if (source.joinmode == 'RIGHT') rightJoin = idx;
+		});
+		if (rightJoin === query.sources.length - 1) {
+			query.joinsorted = true;
+			query.joinrows = [];
+			query.joinat = [];
+			query.sources.forEach(function (source, idx) {
+				source.fromidx = idx < rightJoin ? idx + 1 : idx - rightJoin;
+			});
+		}
+
 		// An APPLY whose SELECT reads a file answers later; the outer rows it was run for wait here,
 		// and the query finishes once all of them have their rows (#3238)
 		query.applywaits = [];
