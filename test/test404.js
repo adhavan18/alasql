@@ -119,3 +119,4 @@ describe('Test 404 OUTER JOIN', function () {
 });
 
 var probe = 1;
+var again = 2;
