@@ -16,35 +16,16 @@ describe('Test 337 SEARCH 8 queens', function () {
 		done();
 	});
 
-	it('2. SEARCH RANGE', function (done) {
-		var res = alasql(`
-      SEARCH FROM RANGE(1,8)
-    `);
+	// The numbers of the range, asked for in two ways
+	function givesRange(sql) {
+		assert.deepStrictEqual(alasql(sql), [1, 2, 3, 4, 5, 6, 7, 8]);
+	}
 
-		//console.log(res);
-		assert.deepStrictEqual(res, [1, 2, 3, 4, 5, 6, 7, 8]);
-		done();
-	});
+	it('2. SEARCH RANGE', () => givesRange('SEARCH FROM RANGE(1,8)'));
 
-	it('3. SEARCH ^ ', function (done) {
-		var res = alasql(`
-      SEARCH / FROM RANGE(1,8)
-    `);
+	it('3. SEARCH ^ ', () => givesRange('SEARCH / FROM RANGE(1,8)'));
 
-		//console.log(res);
-		assert.deepStrictEqual(res, [1, 2, 3, 4, 5, 6, 7, 8]);
-		done();
-	});
-
-	it('4. SEARCH / ', function (done) {
-		var res = alasql(`
-      SEARCH / FROM RANGE(1,8)
-    `);
-
-		//console.log(res);
-		assert.deepStrictEqual(res, [1, 2, 3, 4, 5, 6, 7, 8]);
-		done();
-	});
+	it('4. SEARCH / ', () => givesRange('SEARCH / FROM RANGE(1,8)'));
 
 	it('5. SEARCH WHERE ', function (done) {
 		var res = alasql(`
